@@ -20,8 +20,8 @@ def day3part1():
               disti = i2 - i 
               distj = j2 - j
               # this is the key
-              third = checkForSquare(grid, i2+distj, j2-disti)
-              fourth = checkForSquare(grid, i+distj, j-disti)
+              third = checkSpot(grid, i2+distj, j2-disti)
+              fourth = checkSpot(grid, i+distj, j-disti)
 
               if third and fourth:
                 square = {first, second, third, fourth}
@@ -31,13 +31,7 @@ def day3part1():
 
   return count
 
-def getSecondSpot(grid, starti, startj):
-  for i in range(starti, len(grid)):
-    for j in range(startj, len(grid[i])):
-      if grid[i][j] == '#' and not (i == starti and j == startj):
-        return (i, j)
-        
-def checkForSquare(grid, i, j):
+def checkSpot(grid, i, j):
   if i >= len(grid) or j >= len(grid[i]) or i < 0 or j < 0:
     return 
   elif grid[i][j] == "#":
